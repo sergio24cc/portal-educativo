@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AulaConnect - Portal Educativo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Contenedor del Toast (Notificaciones flotantes) -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- PANTALLA DE INICIO DE SESIÓN -->
+    <section id="login-section" class="login-section active">
+        <div class="login-background-decor">
+            <div class="decor-circle decor-1"></div>
+            <div class="decor-circle decor-2"></div>
+        </div>
+        
+        <div class="login-card-container">
+            <div class="login-brand">
+                <div class="brand-logo-icon">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+                <h1>Aula<span>Connect</span></h1>
+                <p>Tu portal educativo de aprendizaje y novedades</p>
+            </div>
+            
+            <div class="login-card">
+                <div class="role-selector-tabs">
+                    <button class="role-tab active" data-role="student" id="tab-student">
+                        <i data-lucide="user"></i>
+                        <span>Estudiante</span>
+                    </button>
+                    <button class="role-tab" data-role="teacher" id="tab-teacher">
+                        <i data-lucide="shield-check"></i>
+                        <span>Docente</span>
+                    </button>
+                </div>
+                
+                <form id="login-form">
+                    <input type="hidden" id="login-role" value="student">
+                    
+                    <div class="form-group">
+                        <label for="email"><i data-lucide="mail"></i> Correo Electrónico</label>
+                        <input type="email" id="email" placeholder="estudiante@escuela.com" required autocomplete="username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password"><i data-lucide="lock"></i> Contraseña</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+                            <button type="button" id="toggle-password" class="password-toggle-btn">
+                                <i data-lucide="eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block btn-login">
+                        <span>Iniciar Sesión</span>
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </form>
+                
+                <div class="quick-login-divider">
+                    <span>O acceso rápido para pruebas</span>
+                </div>
+                
+                <div class="quick-login-buttons">
+                    <button type="button" class="btn btn-secondary quick-btn" id="quick-student-btn">
+                        <i data-lucide="user"></i> Estudiante Demo
+                    </button>
+                    <button type="button" class="btn btn-secondary quick-btn" id="quick-teacher-btn">
+                        <i data-lucide="shield-check"></i> Docente Demo
+                    </button>
+                </div>
+            </div>
+            <div class="login-footer">
+                <p>© 2026 AulaConnect. Diseñado para potenciar la educación.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERFAZ PRINCIPAL DEL PORTAL (DASHBOARD) -->
+    <main id="main-portal" class="main-portal">
+        <!-- Sidebar lateral de navegación -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+                    <h2>Aula<span>Connect</span></h2>
+                </div>
+                <button id="close-mobile-menu" class="mobile-menu-btn close-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <ul>
+                    <li>
+                        <a href="#" class="nav-link active" data-view="dashboard">
+                            <i data-lucide="layout-dashboard"></i>
+                            <span>Inicio</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-view="guias">
+                            <i data-lucide="book-open"></i>
+                            <span>Guías de Aprendizaje</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-view="noticias">
+                            <i data-lucide="bell"></i>
+                            <span>Noticias y Novedades</span>
+                        </a>
+                    </li>
+                    <li class="teacher-only">
+                        <a href="#" class="nav-link" data-view="estudiantes">
+                            <i data-lucide="users"></i>
+                            <span>Control Estudiantes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-view="perfil">
+                            <i data-lucide="settings"></i>
+                            <span>Perfil y Ajustes</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile-badge">
+                    <div class="avatar" id="user-avatar">
+                        <span>E</span>
+                    </div>
+                    <div class="user-info">
+                        <h4 id="user-name">Estudiante Demo</h4>
+                        <span id="user-role-label">Estudiante</span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn btn-icon btn-logout" title="Cerrar Sesión">
+                    <i data-lucide="log-out"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contenido principal -->
+        <div class="content-wrapper">
+            <!-- Header superior -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="open-mobile-menu" class="mobile-menu-btn">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="global-search" placeholder="Buscar guías, noticias...">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="theme-toggle" title="Cambiar tema">
+                        <i data-lucide="sun" class="sun-icon"></i>
+                        <i data-lucide="moon" class="moon-icon"></i>
+                    </button>
+                    <div class="notifications-bell" id="notifications-bell">
+                        <i data-lucide="bell"></i>
+                        <span class="bell-badge" id="bell-badge" style="display: none;">0</span>
+                    </div>
+                    <div class="header-date">
+                        <i data-lucide="calendar"></i>
+                        <span id="current-date-str">Jueves, 21 de Mayo 2026</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Área de Vistas Dinámicas -->
+            <div class="main-content">
+                
+                <!-- SECCIÓN 1: INICIO / DASHBOARD -->
+                <section id="view-dashboard" class="portal-view active">
+                    <div class="welcome-banner">
+                        <div class="welcome-text">
+                            <h1 id="welcome-title">¡Hola, Estudiante! 👋</h1>
+                            <p id="welcome-subtitle">Bienvenido de nuevo a tu portal AulaConnect. Aquí tienes un resumen de lo que ha sucedido hoy.</p>
+                        </div>
+                        <div class="welcome-illustration">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Tarjetas de Estadísticas -->
+                    <div class="stats-grid" id="stats-grid">
+                        <!-- Se poblará dinámicamente desde JavaScript -->
+                    </div>
+
+                    <!-- Grilla del Dashboard (Noticias Recientes + Guías Pendientes) -->
+                    <div class="dashboard-grid">
+                        <div class="dashboard-panel">
+                            <div class="panel-header">
+                                <h3><i data-lucide="clock"></i> Últimas Novedades</h3>
+                                <a href="#" class="view-all-link" data-target-view="noticias">Ver todas</a>
+                            </div>
+                            <div class="panel-body" id="dash-recent-news">
+                                <!-- Se puebla dinámicamente -->
+                            </div>
+                        </div>
+
+                        <div class="dashboard-panel">
+                            <div class="panel-header">
+                                <h3 id="dash-guides-title"><i data-lucide="book-open"></i> Guías Pendientes</h3>
+                                <a href="#" class="view-all-link" data-target-view="guias">Ver todas</a>
+                            </div>
+                            <div class="panel-body" id="dash-pending-guides">
+                                <!-- Se puebla dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 2: GUÍAS DE APRENDIZAJE -->
+                <section id="view-guias" class="portal-view">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Guías de Aprendizaje</h2>
+                            <p>Encuentra y descarga el material didáctico organizado por el docente.</p>
+                        </div>
+                        <button class="btn btn-primary teacher-only" id="add-guide-btn">
+                            <i data-lucide="plus"></i>
+                            <span>Subir Nueva Guía</span>
+                        </button>
+                    </div>
+
+                    <!-- Filtros y Buscador de Guías -->
+                    <div class="filter-bar">
+                        <div class="filter-group">
+                            <button class="filter-tab active" data-subject="all">Todas las materias</button>
+                            <button class="filter-tab" data-subject="Matemáticas">Matemáticas</button>
+                            <button class="filter-tab" data-subject="Lenguaje">Lenguaje</button>
+                            <button class="filter-tab" data-subject="Ciencias">Ciencias</button>
+                            <button class="filter-tab" data-subject="Historia">Historia</button>
+                            <button class="filter-tab" data-subject="Inglés">Inglés</button>
+                        </div>
+                        
+                        <div class="search-filter-wrapper">
+                            <select id="guide-status-filter" class="form-control student-only">
+                                <option value="all">Todos los estados</option>
+                                <option value="pending">Pendientes</option>
+                                <option value="completed">Completadas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Listado de Guías -->
+                    <div class="guides-grid" id="guides-container">
+                        <!-- Se poblará dinámicamente -->
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 3: NOTICIAS Y NOVEDADES -->
+                <section id="view-noticias" class="portal-view">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Noticias y Comunicados</h2>
+                            <p>Mantente al día con los anuncios oficiales del docente y la institución.</p>
+                        </div>
+                        <button class="btn btn-primary teacher-only" id="add-news-btn">
+                            <i data-lucide="plus"></i>
+                            <span>Publicar Anuncio</span>
+                        </button>
+                    </div>
+
+                    <!-- Filtros de noticias -->
+                    <div class="news-filter-bar">
+                        <button class="news-filter-btn active" data-category="all">Todos los anuncios</button>
+                        <button class="news-filter-btn" data-category="Importante"><i data-lucide="alert-triangle"></i> Importante</button>
+                        <button class="news-filter-btn" data-category="Académico"><i data-lucide="book-open"></i> Académico</button>
+                        <button class="news-filter-btn" data-category="Evento"><i data-lucide="sparkles"></i> Eventos</button>
+                    </div>
+
+                    <!-- Listado de Noticias -->
+                    <div class="news-feed" id="news-container">
+                        <!-- Se poblará dinámicamente -->
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 4: CONTROL DE ESTUDIANTES (Solo Docente) -->
+                <section id="view-estudiantes" class="portal-view teacher-only">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Control y Seguimiento Académico</h2>
+                            <p>Visualiza el progreso de tus estudiantes y sus guías completadas.</p>
+                        </div>
+                    </div>
+
+                    <div class="students-stats-row">
+                        <div class="student-stat-card">
+                            <div class="stat-icon blue"><i data-lucide="users"></i></div>
+                            <div class="stat-info">
+                                <h3>5</h3>
+                                <p>Estudiantes Registrados</p>
+                            </div>
+                        </div>
+                        <div class="student-stat-card">
+                            <div class="stat-icon green"><i data-lucide="check-circle-2"></i></div>
+                            <div class="stat-info">
+                                <h3 id="teacher-stats-completed-avg">0%</h3>
+                                <p>Progreso Promedio de Guías</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Estudiante</th>
+                                    <th>Correo Electrónico</th>
+                                    <th>Guías Completadas</th>
+                                    <th>Progreso General</th>
+                                    <th>Estado de Entrega</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-table-body">
+                                <!-- Se poblará dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 5: PERFIL Y AJUSTES -->
+                <section id="view-perfil" class="portal-view">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Perfil y Ajustes</h2>
+                            <p>Gestiona los detalles de tu cuenta y personaliza tu entorno.</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-grid">
+                        <div class="profile-card">
+                            <div class="profile-cover"></div>
+                            <div class="profile-avatar-wrapper">
+                                <div class="profile-avatar" id="profile-avatar-large">JD</div>
+                            </div>
+                            <div class="profile-main-info">
+                                <h3 id="profile-name">Juan Pérez</h3>
+                                <p id="profile-role-title">Estudiante de Bachillerato</p>
+                                <span class="badge badge-accent" id="profile-status-badge">Activo</span>
+                            </div>
+                            <div class="profile-details-list">
+                                <div class="detail-item">
+                                    <span class="detail-label"><i data-lucide="mail"></i> Correo:</span>
+                                    <span class="detail-value" id="profile-email">juan.perez@escuela.com</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label"><i data-lucide="shield"></i> Rol en AulaConnect:</span>
+                                    <span class="detail-value" id="profile-role-value">Estudiante</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label"><i data-lucide="map-pin"></i> Institución:</span>
+                                    <span class="detail-value">Colegio Técnico Antigravity</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3>Ajustes de la Plataforma</h3>
+                            
+                            <div class="setting-group">
+                                <h4>Preferencias Visuales</h4>
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <h5>Tema Oscuro</h5>
+                                        <p>Cambia a una interfaz con fondos oscuros, ideal para ambientes con poca luz.</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="dark-theme-switch" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="setting-group">
+                                <h4>Simulación e Interacción</h4>
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <h5>Notificaciones en tiempo real</h5>
+                                        <p>Activar sonidos y avisos flotantes interactivos.</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="notification-switch" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <h5>Persistencia de Datos</h5>
+                                        <p>Mantener las guías, comentarios y noticias que edites o crees.</p>
+                                    </div>
+                                    <button class="btn btn-danger-outline btn-sm" id="reset-storage-btn">
+                                        <i data-lucide="rotate-ccw"></i> Restablecer Datos
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="setting-group">
+                                <h4>Asistente Virtual de IA (Tutor ASF)</h4>
+                                <div class="setting-row-column">
+                                    <div class="setting-info" style="margin-bottom: 12px;">
+                                        <h5>Clave API de Gemini</h5>
+                                        <p>Para activar el tutor inteligente ASF, ingresa tu API Key de Google AI Studio. Los datos se guardan de forma local y segura en tu navegador.</p>
+                                    </div>
+                                    <div class="api-key-input-wrapper" style="display: flex; gap: 8px; margin-bottom: 8px;">
+                                        <input type="password" id="gemini-api-key" placeholder="AIzaSy..." class="form-control" autocomplete="off" style="flex-grow: 1;">
+                                        <button class="btn btn-secondary btn-sm" id="save-api-key-btn" type="button">
+                                            <i data-lucide="save"></i> Guardar
+                                        </button>
+                                        <button class="btn btn-primary btn-sm" id="test-api-key-btn" type="button">
+                                            <i data-lucide="refresh-cw"></i> Probar
+                                        </button>
+                                    </div>
+                                    <small class="api-key-help" style="font-size: 0.75rem; color: var(--text-muted);">
+                                        ¿No tienes una clave? <a href="https://aistudio.google.com/" target="_blank" rel="noopener" style="color: var(--accent-light); text-decoration: underline;">Consíguela gratis en Google AI Studio</a>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL 1: AÑADIR/EDITAR GUÍA -->
+    <div id="guide-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="guide-modal-title">Subir Nueva Guía</h3>
+                <button class="close-modal-btn" id="close-guide-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="guide-form">
+                <input type="hidden" id="guide-id">
+                
+                <div class="form-group">
+                    <label for="guide-title">Título de la Guía</label>
+                    <input type="text" id="guide-title" placeholder="Ej: Guía de Álgebra Lineal - Ecuaciones" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="guide-subject">Materia</label>
+                        <select id="guide-subject" class="form-control" required>
+                            <option value="Matemáticas">Matemáticas</option>
+                            <option value="Lenguaje">Lenguaje</option>
+                            <option value="Ciencias">Ciencias</option>
+                            <option value="Historia">Historia</option>
+                            <option value="Inglés">Inglés</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="guide-due-date">Fecha de Entrega / Límite</label>
+                        <input type="date" id="guide-due-date" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guide-description">Descripción / Instrucciones</label>
+                    <textarea id="guide-description" rows="4" placeholder="Detalla los objetivos de la guía y los recursos que los estudiantes deben revisar..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guide-link">Enlace de Material / Archivo (Simulado)</label>
+                    <input type="text" id="guide-link" placeholder="Ej: https://drive.google.com/doc/algebra" value="https://resources.aulaconnect.edu/guias/archivo.pdf">
+                    <small>Este enlace se abrirá cuando los estudiantes presionen "Descargar".</small>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-guide-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="save-guide-btn">Guardar Guía</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: AÑADIR/EDITAR NOTICIA -->
+    <div id="news-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="news-modal-title">Publicar Anuncio</h3>
+                <button class="close-modal-btn" id="close-news-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="news-form">
+                <input type="hidden" id="news-id">
+                
+                <div class="form-group">
+                    <label for="news-title">Título del Anuncio</label>
+                    <input type="text" id="news-title" placeholder="Ej: Recordatorio sobre el examen de Matemáticas" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="news-category">Categoría</label>
+                    <select id="news-category" class="form-control" required>
+                        <option value="Importante">Importante (Alerta / Crítico)</option>
+                        <option value="Académico">Académico (Material / Tareas)</option>
+                        <option value="Evento">Evento (Reuniones / Actividades)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="news-content">Contenido del Anuncio</label>
+                    <textarea id="news-content" rows="5" placeholder="Escribe el mensaje completo aquí..." required></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-news-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="save-news-btn">Publicar Anuncio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- WIDGET FLOTANTE DEL CHATBOT "ASF" (Tutor Virtual de IA) -->
+    <div id="asf-chat-widget" class="asf-chat-widget">
+        <!-- Botón circular flotante -->
+        <button id="asf-chat-toggle-btn" class="asf-chat-toggle-btn" title="Hablar con ASF (Tutor Virtual)">
+            <div class="pulse-ring"></div>
+            <i data-lucide="bot-message-square"></i>
+            <span class="chat-toggle-label">Preguntar a ASF</span>
+        </button>
+
+        <!-- Ventana del chat -->
+        <div id="asf-chat-window" class="asf-chat-window glass-panel">
+            <div class="chat-header">
+                <div class="chat-tutor-profile">
+                    <div class="chat-tutor-avatar">
+                        <i data-lucide="bot"></i>
+                    </div>
+                    <div class="chat-tutor-info">
+                        <h4>Tutor ASF</h4>
+                        <span class="status-badge"><span class="status-dot"></span> En línea</span>
+                    </div>
+                </div>
+                <button id="close-asf-chat" class="close-chat-btn" title="Cerrar chat">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <!-- Contenedor de mensajes -->
+            <div id="asf-chat-messages" class="chat-messages">
+                <!-- Los mensajes se poblarán dinámicamente -->
+            </div>
+
+            <!-- Sugerencias rápidas (Chips) -->
+            <div class="chat-chips-container">
+                <div class="chat-chips-scroll" id="chat-chips-scroll">
+                    <button class="chat-chip" data-prompt="Explícame cómo resolver ecuaciones paso a paso">
+                        <i data-lucide="binary"></i> Resolver ecuaciones
+                    </button>
+                    <button class="chat-chip" data-prompt="Explícame las leyes de Newton de forma sencilla">
+                        <i data-lucide="atom"></i> Leyes de Newton
+                    </button>
+                    <button class="chat-chip" data-prompt="¿De qué trata la Revolución Industrial y su impacto?">
+                        <i data-lucide="landmark"></i> Rev. Industrial
+                    </button>
+                    <button class="chat-chip" data-prompt="¿Cómo estructurar un ensayo argumentativo?">
+                        <i data-lucide="book-open-check"></i> Ensayos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Formulario de entrada -->
+            <form id="asf-chat-form" class="chat-input-form">
+                <input type="text" id="asf-chat-input" placeholder="Pregúntale a tu tutor virtual ASF..." required autocomplete="off">
+                <button type="submit" class="btn btn-primary chat-send-btn" id="asf-chat-send" title="Enviar mensaje">
+                    <i data-lucide="send"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script de lógica de la aplicación -->
+    <script src="app.js"></script>
+</body>
+</html>
